@@ -3,142 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>GZone Video</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header class="header">
-
     <div class="logo">G<span>ZONE</span></div>
-
     <button id="menuBtn">☰</button>
-
 </header>
-
 
 <main>
 
-    <!-- Search -->
-
     <section class="searchArea">
-
-        <input
-            id="searchInput"
-            type="search"
-            placeholder="Search videos..."
-        >
-
+        <input id="searchInput" type="search" placeholder="Search videos...">
         <button id="searchBtn">🔍</button>
-
     </section>
 
-
-    <!-- Navigation -->
-
     <nav class="categories">
-
         <button class="active">Home</button>
         <button>Hot</button>
         <button>VIP</button>
         <button>Downloads</button>
-
     </nav>
 
-
-    <!-- Featured -->
-
     <section class="featured">
-
         <div>
-
             <p class="smallTitle">FEATURED VIDEO</p>
+            <h1>GZone Videos</h1>
+            <p>Watch videos on GZone.</p>
 
-            <h1>Welcome to GZone</h1>
-
-            <p>
-                Discover and watch videos from your favorite creators.
-            </p>
-
-            <button class="watchBtn" onclick="openVideo('Welcome to GZone')">
+            <button class="watchBtn"
+                    onclick="openVideo('Gordonlito')">
                 ▶ Watch Now
             </button>
-
         </div>
-
     </section>
-
-
-    <!-- Videos -->
 
     <section class="section">
 
         <div class="sectionTitle">
-
-            <h2>🔥 Hot Videos</h2>
-
-            <button>See all</button>
-
+            <h2>🔥 Videos</h2>
         </div>
-
 
         <div id="videoGrid" class="videoGrid">
 
             <article class="videoCard"
-                     onclick="openVideo('City Vibes')">
+                     onclick="openVideo('Gordonlito')">
 
                 <div class="thumbnail thumb1">
                     ▶
                 </div>
 
-                <h3>City Vibes</h3>
+                <h3>Gordonlito</h3>
 
-                <p>GZone Creator • 12K views</p>
-
-            </article>
-
-
-            <article class="videoCard"
-                     onclick="openVideo('Daily Life')">
-
-                <div class="thumbnail thumb2">
-                    ▶
-                </div>
-
-                <h3>Daily Life</h3>
-
-                <p>GZone Creator • 8.4K views</p>
-
-            </article>
-
-
-            <article class="videoCard"
-                     onclick="openVideo('Weekend Vibes')">
-
-                <div class="thumbnail thumb3">
-                    ▶
-                </div>
-
-                <h3>Weekend Vibes</h3>
-
-                <p>GZone Creator • 6.2K views</p>
-
-            </article>
-
-
-            <article class="videoCard"
-                     onclick="openVideo('New Adventures')">
-
-                <div class="thumbnail thumb4">
-                    ▶
-                </div>
-
-                <h3>New Adventures</h3>
-
-                <p>GZone Creator • 4.9K views</p>
+                <p>GZone • Video</p>
 
             </article>
 
@@ -149,34 +69,33 @@
 </main>
 
 
-<!-- Video player -->
+<!-- REAL VIDEO PLAYER -->
 
 <div id="videoModal" class="modal">
 
     <div class="player">
 
-        <button
-            class="close"
-            onclick="closeVideo()">
+        <button class="close"
+                onclick="closeVideo()">
             ✕
         </button>
 
-        <div class="videoScreen">
+        <video
+            id="videoPlayer"
+            controls
+            playsinline
+            preload="metadata">
 
-    <video id="videoPlayer" controls playsinline>
-        <source id="videoSource" src="" type="video/mp4">
-        Your browser does not support video playback.
-    </video>
+            <source
+                id="videoSource"
+                src="Gordonlito.mp4"
+                type="video/mp4">
 
-        </div>
+            Your browser does not support video playback.
 
-        <h2 id="videoTitle">
-            Video
-        </h2>
+        </video>
 
-        <p>
-            This is where your video player will appear.
-        </p>
+        <h2 id="videoTitle">Gordonlito</h2>
 
     </div>
 
