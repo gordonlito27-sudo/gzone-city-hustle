@@ -21,7 +21,7 @@ function openVideo(title) {
 
     // Temporary video for testing
     videoSource.src =
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+        videoSource.src = "videos/video1.mp4";
 
     videoPlayer.load();
 
