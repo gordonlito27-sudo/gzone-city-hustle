@@ -1,128 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GZone Video</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GZone</title>
 </head>
 
 <body>
 
-<header class="header">
-    <div class="logo">G<span>ZONE</span></div>
-    <button id="menuBtn">☰</button>
-</header>
+  <h1>GZone</h1>
 
-<main>
+  <h2>My Video</h2>
 
-    <section class="searchArea">
-        <input id="searchInput" type="search" placeholder="Search videos...">
-        <button id="searchBtn">🔍</button>
-    </section>
+  <video controls width="100%">
+    <source src="Gordonlito.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
 
-    <nav class="categories">
-        <button class="active">Home</button>
-        <button>Hot</button>
-        <button>VIP</button>
-        <button>Downloads</button>
-    </nav>
+  <h2>TikTok Video</h2>
 
-    <section class="featured">
-        <div>
-            <p class="smallTitle">FEATURED VIDEO</p>
-            <h1>GZone Videos</h1>
-            <p>Watch videos on GZone.</p>
-
-            <button class="watchBtn"
-                    onclick="openVideo('Gordonlito')">
-                ▶ Watch Now
-            </button>
-        </div>
-    </section>
-
-    <section class="section">
-
-        <div class="sectionTitle">
-            <h2>🔥 Videos</h2>
-        </div>
-
-        <div id="videoGrid" class="videoGrid">
-
-            <article class="videoCard"
-                     onclick="openVideo('Gordonlito')">
-
-                <div class="thumbnail thumb1">
-                    ▶
-                </div>
-
-                <h3>Gordonlito</h3>
-
-                <p>GZone • Video</p>
-
-            </article>
-
-        </div>
-
-    </section>
-
-</main>
-
-
-<!-- REAL VIDEO PLAYER -->
-
-<div id="videoModal" class="modal">
-
-    <div class="player">
-
-        <button class="close"
-                onclick="closeVideo()">
-            ✕
-        </button>
-
-        <video
-            id="videoPlayer"
-            controls
-            playsinline
-            preload="metadata">
-
-            <source
-                id="videoSource"
-                src="Gordonlito.mp4"
-                type="video/mp4">
-
-            Your browser does not support video playback.
-
-        </video>
-
-        <h2 id="videoTitle">Gordonlito</h2>
-
-    </div>
-
-</div>
-
-
-<footer>
-
-    <div>🏠<span>Home</span></div>
-    <div>🔥<span>Hot</span></div>
-    <div>⭐<span>VIP</span></div>
-    <div>⬇️<span>Downloads</span></div>
-
-</footer>
-
-
-<script src="script.js"></script><section>
-  <h2>TikTok Videos</h2>
-
-  <blockquote class="tiktok-embed"
-    cite="https://www.tiktok.com/"
-    data-video-id="">
+  <blockquote
+    class="tiktok-embed"
+    cite="https://www.tiktok.com/@.xxlinaa/video/7667954723420474646"
+    data-video-id="7667954723420474646"
+    style="max-width: 605px; min-width: 325px;">
     <section></section>
   </blockquote>
 
   <script async src="https://www.tiktok.com/embed.js"></script>
-</section>
 
 </body>
 </html>
