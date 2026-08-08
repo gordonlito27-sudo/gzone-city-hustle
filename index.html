@@ -2,109 +2,193 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GZone: City Hustle</title>
+    <title>GZone Video</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div id="game">
+<header class="header">
 
-    <canvas id="canvas"></canvas>
+    <div class="logo">G<span>ZONE</span></div>
 
-    <!-- HUD -->
-    <div id="hud">
+    <button id="menuBtn">☰</button>
 
-        <div class="hudBox">
-            ❤️ <span id="health">100</span>
-        </div>
+</header>
 
-        <div class="hudBox">
-            💰 $<span id="money">0</span>
-        </div>
 
-        <div class="hudBox">
-            ⭐ <span id="wanted">0</span>
-        </div>
+<main>
 
-    </div>
+    <!-- Search -->
 
-    <!-- Mission -->
-    <div id="missionBox">
-        <strong>MISSION</strong>
-        <div id="missionText">
-            Go to the yellow marker.
-        </div>
-    </div>
+    <section class="searchArea">
 
-    <!-- Start screen -->
-    <div id="startScreen">
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Search videos..."
+        >
 
-        <h1>GZONE</h1>
+        <button id="searchBtn">🔍</button>
 
-        <h2>CITY HUSTLE</h2>
+    </section>
 
-        <p>
-            Explore the city.<br>
-            Complete missions.<br>
-            Watch out for the police.
-        </p>
 
-        <button id="startButton">
-            START GAME
-        </button>
+    <!-- Navigation -->
 
-    </div>
+    <nav class="categories">
 
-    <!-- Game over -->
-    <div id="gameOver">
+        <button class="active">Home</button>
+        <button>Hot</button>
+        <button>VIP</button>
+        <button>Downloads</button>
 
-        <h1>WASTED</h1>
+    </nav>
 
-        <p>
-            You were caught.
-        </p>
 
-        <button id="restartButton">
-            PLAY AGAIN
-        </button>
+    <!-- Featured -->
 
-    </div>
+    <section class="featured">
 
-    <!-- Mobile controls -->
-    <div id="mobileControls">
+        <div>
 
-        <div id="movement">
+            <p class="smallTitle">FEATURED VIDEO</p>
 
-            <button id="up">▲</button>
+            <h1>Welcome to GZone</h1>
 
-            <div>
-                <button id="left">◀</button>
-                <button id="down">▼</button>
-                <button id="right">▶</button>
-            </div>
+            <p>
+                Discover and watch videos from your favorite creators.
+            </p>
 
-        </div>
-
-        <div id="actionButtons">
-
-            <button id="enterButton">
-                🚗
-            </button>
-
-            <button id="actionButton">
-                🔫
+            <button class="watchBtn" onclick="openVideo('Welcome to GZone')">
+                ▶ Watch Now
             </button>
 
         </div>
+
+    </section>
+
+
+    <!-- Videos -->
+
+    <section class="section">
+
+        <div class="sectionTitle">
+
+            <h2>🔥 Hot Videos</h2>
+
+            <button>See all</button>
+
+        </div>
+
+
+        <div id="videoGrid" class="videoGrid">
+
+            <article class="videoCard"
+                     onclick="openVideo('City Vibes')">
+
+                <div class="thumbnail thumb1">
+                    ▶
+                </div>
+
+                <h3>City Vibes</h3>
+
+                <p>GZone Creator • 12K views</p>
+
+            </article>
+
+
+            <article class="videoCard"
+                     onclick="openVideo('Daily Life')">
+
+                <div class="thumbnail thumb2">
+                    ▶
+                </div>
+
+                <h3>Daily Life</h3>
+
+                <p>GZone Creator • 8.4K views</p>
+
+            </article>
+
+
+            <article class="videoCard"
+                     onclick="openVideo('Weekend Vibes')">
+
+                <div class="thumbnail thumb3">
+                    ▶
+                </div>
+
+                <h3>Weekend Vibes</h3>
+
+                <p>GZone Creator • 6.2K views</p>
+
+            </article>
+
+
+            <article class="videoCard"
+                     onclick="openVideo('New Adventures')">
+
+                <div class="thumbnail thumb4">
+                    ▶
+                </div>
+
+                <h3>New Adventures</h3>
+
+                <p>GZone Creator • 4.9K views</p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- Video player -->
+
+<div id="videoModal" class="modal">
+
+    <div class="player">
+
+        <button
+            class="close"
+            onclick="closeVideo()">
+            ✕
+        </button>
+
+        <div class="videoScreen">
+
+            <div class="playIcon">▶</div>
+
+        </div>
+
+        <h2 id="videoTitle">
+            Video
+        </h2>
+
+        <p>
+            This is where your video player will appear.
+        </p>
 
     </div>
 
 </div>
+
+
+<footer>
+
+    <div>🏠<span>Home</span></div>
+    <div>🔥<span>Hot</span></div>
+    <div>⭐<span>VIP</span></div>
+    <div>⬇️<span>Downloads</span></div>
+
+</footer>
+
 
 <script src="script.js"></script>
 
