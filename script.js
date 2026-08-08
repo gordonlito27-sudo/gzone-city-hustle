@@ -1,182 +1,204 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-let W, H;
-let running = false;
-let keys = {};
+let gameRunning = false;
+
+let player = {
+    x: 1500,
+    y: 1500,
+    speed: 4,
+    size: 18
+};
 
 let money = 0;
 let health = 100;
 let wanted = 0;
-let mission = 0;
-let missionDone = 0;
 
-const world = {
-    width: 3000,
-    height: 3000
-};
+let keys = {};
 
-const player = {
-    x: 1500,
-    y: 1500,
-    size: 18,
-    speed: 3.5,
-    inCar: false,
-    car: null
-};
-
-let camera = {
-    x: 0,
-    y: 0
-};
-
-let cars = [];
-let police = [];
-let bullets = [];
-
-const buildings = [];
-const keysDown = {};
-
-
-// ==============================
-// RESIZE
-// ==============================
-
-function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 }
 
-window.addEventListener("resize", resize);
-resize();
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
 
 
-// ==============================
-// CITY
-// ==============================
+// Keyboard controls
+document.addEventListener("keydown", function(event) {
+    keys[event.key.toLowerCase()] = true;
+});
 
-function createCity() {
+document.addEventListener("keyup", function(event) {
+    keys[event.key.toLowerCase()] = false;
+});
 
-    buildings.length = 0;
 
-    const block = 300;
-    const road = 100;
+// START BUTTON
+document.getElementById("startButton").addEventListener("click", function() {
 
-    for (let x = 100; x < world.width - 200; x += block) {
+    console.log("GAME STARTED");
 
-        for (let y = 100; y < world.height - 200; y += block) {
+    document.getElementById("startScreen").style.display = "none";
 
-            buildings.push({
-                x: x + road,
-                y: y + road,
-                w: block - road - 20,
-                h: block - road - 20
-            });
+    gameRunning = true;
+
+    health = 100;
+    money = 0;
+    wanted = 0;
+
+    updateHUD();
+
+    gameLoop();
+});
+
+
+// RESTART BUTTON
+document.getElementById("restartButton").addEventListener("click", function() {
+
+    location.reload();
+
+});
+
+
+// HUD
+function updateHUD() {
+
+    document.getElementById("health").textContent =
+        health;
+
+    document.getElementById("money").textContent =
+        money;
+
+    document.getElementById("wanted").textContent =
+        wanted;
+}
+
+
+// PLAYER
+function updatePlayer() {
+
+    if (!gameRunning) return;
+
+    if (keys["w"] || keys["arrowup"]) {
+        player.y -= player.speed;
+    }
+
+    if (keys["s"] || keys["arrowdown"]) {
+        player.y += player.speed;
+    }
+
+    if (keys["a"] || keys["arrowleft"]) {
+        player.x -= player.speed;
+    }
+
+    if (keys["d"] || keys["arrowright"]) {
+        player.x += player.speed;
+    }
+}
+
+
+// DRAW
+function drawGame() {
+
+    ctx.fillStyle = "#6d8f57";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    // Roads
+    ctx.fillStyle = "#333";
+
+    for (
+        let x = -100;
+        x < canvas.width;
+        x += 300
+    ) {
+
+        ctx.fillRect(
+            x,
+            0,
+            100,
+            canvas.height
+        );
+    }
+
+
+    for (
+        let y = -100;
+        y < canvas.height;
+        y += 300
+    ) {
+
+        ctx.fillRect(
+            0,
+            y,
+            canvas.width,
+            100
+        );
+    }
+
+
+    // Buildings
+    ctx.fillStyle = "#222";
+
+    for (
+        let x = 120;
+        x < canvas.width;
+        x += 300
+    ) {
+
+        for (
+            let y = 120;
+            y < canvas.height;
+            y += 300
+        ) {
+
+            ctx.fillRect(
+                x,
+                y,
+                160,
+                160
+            );
         }
     }
-}
-
-createCity();
 
 
-// ==============================
-// CARS
-// ==============================
+    // Player
+    ctx.fillStyle = "#00e5ff";
 
-function createCars() {
+    ctx.beginPath();
 
-    cars = [];
+    ctx.arc(
+        canvas.width / 2,
+        canvas.height / 2,
+        player.size,
+        0,
+        Math.PI * 2
+    );
 
-    for (let i = 0; i < 25; i++) {
-
-        cars.push({
-            x: 150 + Math.random() * (world.width - 300),
-            y: 150 + Math.random() * (world.height - 300),
-            w: 42,
-            h: 24,
-            speed: 0,
-            occupied: false,
-            color: Math.random() > 0.5 ? "#e63946" : "#3498db"
-        });
-    }
-}
-
-createCars();
-
-
-// ==============================
-// POLICE
-// ==============================
-
-function spawnPolice() {
-
-    const angle = Math.random() * Math.PI * 2;
-
-    police.push({
-        x: player.x + Math.cos(angle) * 500,
-        y: player.y + Math.sin(angle) * 500,
-        size: 18,
-        speed: 2
-    });
+    ctx.fill();
 }
 
 
-// ==============================
-// INPUT
-// ==============================
+// GAME LOOP
+function gameLoop() {
 
-window.addEventListener("keydown", e => {
+    if (!gameRunning) return;
 
-    keysDown[e.key.toLowerCase()] = true;
+    updatePlayer();
 
-    if (e.key === "e") {
-        enterCar();
-    }
+    drawGame();
 
-    if (e.key === " ") {
-        shoot();
-    }
-});
-
-window.addEventListener("keyup", e => {
-    keysDown[e.key.toLowerCase()] = false;
-});
-
-
-// ==============================
-// MOBILE CONTROLS
-// ==============================
-
-function holdButton(id, key) {
-
-    const button = document.getElementById(id);
-
-    button.addEventListener("touchstart", e => {
-        e.preventDefault();
-        keysDown[key] = true;
-    });
-
-    button.addEventListener("touchend", e => {
-        e.preventDefault();
-        keysDown[key] = false;
-    });
-
-    button.addEventListener("mousedown", () => {
-        keysDown[key] = true;
-    });
-
-    button.addEventListener("mouseup", () => {
-        keysDown[key] = false;
-    });
-
-    button.addEventListener("mouseleave", () => {
-        keysDown[key] = false;
-    });
+    requestAnimationFrame(gameLoop);
 }
 
-holdButton("up", "w");
-holdButton("down", "s");
-holdButton("left", "a");
-holdButton("right", "d");
 
-document.getElementBy
+// Initial screen
+drawGame();
