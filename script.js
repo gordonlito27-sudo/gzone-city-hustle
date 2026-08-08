@@ -10,33 +10,18 @@ const videoGrid = document.getElementById("videoGrid");
 // ==========================
 
 function openVideo(title) {
+    const modal = document.getElementById("videoModal");
+    const videoTitle = document.getElementById("videoTitle");
+    const videoPlayer = document.getElementById("videoPlayer");
 
     videoTitle.textContent = title;
 
-    const videoPlayer =
-        document.getElementById("videoPlayer");
-
-    const videoSource =
-        document.getElementById("videoSource");
-
-    // Temporary video for testing
-    videoSource.src =
-    videoSource.src = "Gordonlito.mp4";
-
+    videoPlayer.src = "Gordonlito.mp4";
     videoPlayer.load();
 
     modal.style.display = "block";
-
     document.body.style.overflow = "hidden";
-
-    videoPlayer.play().catch(() => {});
 }
-
-    videoTitle.textContent = title;
-
-    modal.style.display = "block";
-
-    document.body.style.overflow = "hidden";
 }
 
 
