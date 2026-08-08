@@ -21,7 +21,7 @@ function openVideo(title) {
 
     // Temporary video for testing
     videoSource.src =
-    videoSource.src = "myvideo.mp4";
+    videoSource.src = "Gordonlito.mp4";
 
     videoPlayer.load();
 
