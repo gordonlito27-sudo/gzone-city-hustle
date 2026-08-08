@@ -3,31 +3,278 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>GZone</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    header {
+      background: #181818;
+      padding: 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: #292929;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      background: #444;
+    }
+
+    .search {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .search input {
+      width: 90%;
+      max-width: 500px;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .section-title {
+      padding: 0 15px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 15px;
+    }
+
+    .card {
+      background: #1d1d1d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .card p {
+      margin: 0;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .download {
+      display: block;
+      margin: 0 10px 12px;
+      padding: 9px;
+      text-align: center;
+      background: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 15px;
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+    }
+
+    @media (min-width: 700px) {
+      .gallery {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <h1>GZone</h1>
+  <header>
+    <h1>GZone</h1>
 
-  <h2>My Video</h2>
+    <nav>
+      <button onclick="showSection('home')">Home</button>
+      <button onclick="showSection('hot')">🔥 Hot</button>
+      <button onclick="showSection('vip')">⭐ VIP</button>
+      <button onclick="showSection('downloads')">📥 Downloads</button>
+    </nav>
+  </header>
 
-  <video controls width="100%">
-    <source src="Gordonlito.mp4" type="video/mp4">
-    Your browser does not support video.
-  </video>
+  <div class="search">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search images..."
+      oninput="searchImages()"
+    >
+  </div>
 
-  <h2>TikTok Video</h2>
+  <main>
 
-  <blockquote
-    class="tiktok-embed"
-    cite="https://www.tiktok.com/@.xxlinaa/video/7667954723420474646"
-    data-video-id="7667954723420474646"
-    style="max-width: 605px; min-width: 325px;">
-    <section></section>
-  </blockquote>
+    <h2 class="section-title" id="sectionTitle">Home</h2>
 
-  <script async src="https://www.tiktok.com/embed.js"></script>
+    <div class="gallery" id="gallery">
+
+      <!-- IMAGE 1 -->
+      <div class="card" data-name="Gordon">
+        <img src="image1.jpg" alt="Gordon" onclick="openImage(this.src)">
+        <p>Gordon</p>
+        <a class="download" href="image1.jpg" download>Download</a>
+      </div>
+
+      <!-- IMAGE 2 -->
+      <div class="card" data-name="GZone">
+        <img src="image2.jpg" alt="GZone" onclick="openImage(this.src)">
+        <p>GZone Image</p>
+        <a class="download" href="image2.jpg" download>Download</a>
+      </div>
+
+      <!-- IMAGE 3 -->
+      <div class="card" data-name="Hot">
+        <img src="image3.jpg" alt="Hot" onclick="openImage(this.src)">
+        <p>Hot Image</p>
+        <a class="download" href="image3.jpg" download>Download</a>
+      </div>
+
+      <!-- IMAGE 4 -->
+      <div class="card" data-name="VIP">
+        <img src="image4.jpg" alt="VIP" onclick="openImage(this.src)">
+        <p>VIP Image</p>
+        <a class="download" href="image4.jpg" download>Download</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 GZone
+  </footer>
+
+  <script>
+    function showSection(section) {
+
+      const title = document.getElementById("sectionTitle");
+
+      if (section === "home") {
+        title.innerText = "Home";
+      }
+
+      if (section === "hot") {
+        title.innerText = "🔥 Hot";
+      }
+
+      if (section === "vip") {
+        title.innerText = "⭐ VIP";
+      }
+
+      if (section === "downloads") {
+        title.innerText = "📥 Downloads";
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function searchImages() {
+
+      const search =
+        document.getElementById("searchInput").value.toLowerCase();
+
+      const cards =
+        document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+
+        const name =
+          card.getAttribute("data-name").toLowerCase();
+
+        if (name.includes(search)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+
+      });
+    }
+
+    function openImage(src) {
+
+      const newWindow = window.open();
+
+      newWindow.document.write(`
+        <html>
+        <head>
+          <title>GZone Image</title>
+          <style>
+            body {
+              margin: 0;
+              background: #000;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+            }
+
+            img {
+              max-width: 100%;
+              max-height: 100vh;
+              object-fit: contain;
+            }
+          </style>
+        </head>
+
+        <body>
+          <img src="${src}">
+        </body>
+        </html>
+      `);
+    }
+  </script>
 
 </body>
 </html>
