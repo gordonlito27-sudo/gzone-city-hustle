@@ -21,7 +21,7 @@ function openVideo(title) {
 
     // Temporary video for testing
     videoSource.src =
-        videoSource.src = "videos/video1.mp4";
+    videoSource.src = "myvideo.mp4";
 
     videoPlayer.load();
 
