@@ -1,204 +1,203 @@
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-let gameRunning = false;
-
-let player = {
-    x: 1500,
-    y: 1500,
-    speed: 4,
-    size: 18
-};
-
-let money = 0;
-let health = 100;
-let wanted = 0;
-
-let keys = {};
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+const modal = document.getElementById("videoModal");
+const videoTitle = document.getElementById("videoTitle");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const videoGrid = document.getElementById("videoGrid");
 
 
-// Keyboard controls
-document.addEventListener("keydown", function(event) {
-    keys[event.key.toLowerCase()] = true;
-});
+// ==========================
+// OPEN VIDEO
+// ==========================
 
-document.addEventListener("keyup", function(event) {
-    keys[event.key.toLowerCase()] = false;
-});
+function openVideo(title) {
 
+    videoTitle.textContent = title;
 
-// START BUTTON
-document.getElementById("startButton").addEventListener("click", function() {
+    modal.style.display = "block";
 
-    console.log("GAME STARTED");
-
-    document.getElementById("startScreen").style.display = "none";
-
-    gameRunning = true;
-
-    health = 100;
-    money = 0;
-    wanted = 0;
-
-    updateHUD();
-
-    gameLoop();
-});
-
-
-// RESTART BUTTON
-document.getElementById("restartButton").addEventListener("click", function() {
-
-    location.reload();
-
-});
-
-
-// HUD
-function updateHUD() {
-
-    document.getElementById("health").textContent =
-        health;
-
-    document.getElementById("money").textContent =
-        money;
-
-    document.getElementById("wanted").textContent =
-        wanted;
+    document.body.style.overflow = "hidden";
 }
 
 
-// PLAYER
-function updatePlayer() {
+// ==========================
+// CLOSE VIDEO
+// ==========================
 
-    if (!gameRunning) return;
+function closeVideo() {
 
-    if (keys["w"] || keys["arrowup"]) {
-        player.y -= player.speed;
-    }
+    modal.style.display = "none";
 
-    if (keys["s"] || keys["arrowdown"]) {
-        player.y += player.speed;
-    }
-
-    if (keys["a"] || keys["arrowleft"]) {
-        player.x -= player.speed;
-    }
-
-    if (keys["d"] || keys["arrowright"]) {
-        player.x += player.speed;
-    }
+    document.body.style.overflow = "auto";
 }
 
 
-// DRAW
-function drawGame() {
+// Close when tapping outside player
 
-    ctx.fillStyle = "#6d8f57";
+modal.addEventListener("click", function(event) {
 
-    ctx.fillRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-
-
-    // Roads
-    ctx.fillStyle = "#333";
-
-    for (
-        let x = -100;
-        x < canvas.width;
-        x += 300
-    ) {
-
-        ctx.fillRect(
-            x,
-            0,
-            100,
-            canvas.height
-        );
+    if (event.target === modal) {
+        closeVideo();
     }
 
-
-    for (
-        let y = -100;
-        y < canvas.height;
-        y += 300
-    ) {
-
-        ctx.fillRect(
-            0,
-            y,
-            canvas.width,
-            100
-        );
-    }
+});
 
 
-    // Buildings
-    ctx.fillStyle = "#222";
+// ==========================
+// SEARCH
+// ==========================
 
-    for (
-        let x = 120;
-        x < canvas.width;
-        x += 300
-    ) {
+function searchVideos() {
 
-        for (
-            let y = 120;
-            y < canvas.height;
-            y += 300
+    const query =
+        searchInput.value
+        .toLowerCase()
+        .trim();
+
+    const cards =
+        document.querySelectorAll(".videoCard");
+
+    cards.forEach(card => {
+
+        const title =
+            card.querySelector("h3")
+            .textContent
+            .toLowerCase();
+
+        if (
+            query === "" ||
+            title.includes(query)
         ) {
 
-            ctx.fillRect(
-                x,
-                y,
-                160,
-                160
-            );
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
         }
+
+    });
+
+}
+
+
+searchBtn.addEventListener(
+    "click",
+    searchVideos
+);
+
+
+searchInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            searchVideos();
+        }
+
     }
+);
 
 
-    // Player
-    ctx.fillStyle = "#00e5ff";
+// ==========================
+// CATEGORY BUTTONS
+// ==========================
 
-    ctx.beginPath();
-
-    ctx.arc(
-        canvas.width / 2,
-        canvas.height / 2,
-        player.size,
-        0,
-        Math.PI * 2
+const categoryButtons =
+    document.querySelectorAll(
+        ".categories button"
     );
 
-    ctx.fill();
-}
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        function() {
+
+            categoryButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            if (
+                this.textContent
+                .toLowerCase()
+                .includes("home")
+            ) {
+
+                document
+                    .querySelectorAll(".videoCard")
+                    .forEach(card => {
+                        card.style.display = "";
+                    });
+
+                return;
+            }
+
+            if (
+                this.textContent
+                .toLowerCase()
+                .includes("hot")
+            ) {
+
+                document
+                    .querySelectorAll(".videoCard")
+                    .forEach(card => {
+                        card.style.display = "";
+                    });
+
+                return;
+            }
+
+            if (
+                this.textContent
+                .toLowerCase()
+                .includes("vip")
+            ) {
+
+                alert(
+                    "VIP videos will be available here."
+                );
+
+                return;
+            }
+
+            if (
+                this.textContent
+                .toLowerCase()
+                .includes("download")
+            ) {
+
+                alert(
+                    "Your downloaded videos will appear here."
+                );
+
+            }
+
+        }
+    );
+
+});
 
 
-// GAME LOOP
-function gameLoop() {
+// ==========================
+// MENU
+// ==========================
 
-    if (!gameRunning) return;
+document
+    .getElementById("menuBtn")
+    .addEventListener(
+        "click",
+        function() {
 
-    updatePlayer();
+            alert(
+                "GZone Menu\n\n" +
+                "Home\n" +
+                "Hot\n" +
+                "VIP\n" +
+                "Downloads"
+            );
 
-    drawGame();
-
-    requestAnimationFrame(gameLoop);
-}
-
-
-// Initial screen
-drawGame();
+        }
+    );
