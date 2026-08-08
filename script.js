@@ -13,6 +13,27 @@ function openVideo(title) {
 
     videoTitle.textContent = title;
 
+    const videoPlayer =
+        document.getElementById("videoPlayer");
+
+    const videoSource =
+        document.getElementById("videoSource");
+
+    // Temporary video for testing
+    videoSource.src =
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+
+    videoPlayer.load();
+
+    modal.style.display = "block";
+
+    document.body.style.overflow = "hidden";
+
+    videoPlayer.play().catch(() => {});
+}
+
+    videoTitle.textContent = title;
+
     modal.style.display = "block";
 
     document.body.style.overflow = "hidden";
